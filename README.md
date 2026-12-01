@@ -26,6 +26,9 @@ brew tap navio/tap
 brew install am
 ```
 
+Maintainers: follow the [Homebrew release maintenance guide](HOMEBREW_RELEASE.md)
+before changing the formula.
+
 ### From Source
 
 ```bash

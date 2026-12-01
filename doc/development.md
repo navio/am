@@ -32,6 +32,10 @@ am/
 └── main.go       # entry point
 ```
 
+## Homebrew releases
+
+Maintainers should follow the [Homebrew release maintenance guide](https://github.com/navio/am/blob/main/HOMEBREW_RELEASE.md). It verifies the release archive checksum and keeps the public tap formula synchronized.
+
 ## Contributing
 
 1. Fork and branch (`git checkout -b feature/your-topic`).

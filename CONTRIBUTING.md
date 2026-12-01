@@ -189,12 +189,11 @@ am/
 
 (For maintainers)
 
-1. Update the version in `cmd/root.go` and run `go test ./...`.
-2. Merge the release commit to `main`.
-3. Create and push a tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-4. Create the GitHub release.
-5. Run `./scripts/update-homebrew-formula.sh vX.Y.Z Formula/am.rb ../homebrew-tap/Formula/am.rb`.
-6. Test the formula, then commit and push the matching update in `navio/homebrew-tap`.
+1. Update `cmd/root.go`, then run `go test ./...` and `go vet ./...`.
+2. Merge the release commit, create and push `vX.Y.Z`, then create its GitHub release.
+3. Run `./scripts/update-homebrew-formula.sh vX.Y.Z Formula/am.rb ../homebrew-tap/Formula/am.rb`.
+4. Run `./scripts/verify-homebrew-formula.sh Formula/am.rb ../homebrew-tap/Formula/am.rb`.
+5. Commit and push both formula copies, then run the tap smoke test in [Homebrew Release Maintenance](HOMEBREW_RELEASE.md).
 
 ## Questions?
 

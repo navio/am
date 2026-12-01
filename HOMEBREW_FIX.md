@@ -12,6 +12,10 @@ and update both formula copies:
 ./scripts/update-homebrew-formula.sh vX.Y.Z \
   Formula/am.rb \
   ../homebrew-tap/Formula/am.rb
+
+./scripts/verify-homebrew-formula.sh \
+  Formula/am.rb \
+  ../homebrew-tap/Formula/am.rb
 ```
 
 Users should update the tap after the corrected formula is pushed:

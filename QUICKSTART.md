@@ -142,6 +142,10 @@ After the release tag exists on GitHub, update the formula and its checksum:
 ./scripts/update-homebrew-formula.sh v1.2.2 \
   Formula/am.rb \
   ../homebrew-tap/Formula/am.rb
+
+./scripts/verify-homebrew-formula.sh \
+  Formula/am.rb \
+  ../homebrew-tap/Formula/am.rb
 ```
 
 Commit and push the tap formula. Users can then install it with:
