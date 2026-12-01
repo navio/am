@@ -7,7 +7,7 @@ description: Build, test, and contribute to Alias Manager.
 
 ## Prerequisites
 
-- Go 1.21 or later
+- Go 1.25.5 or later
 
 ## Build and test
 

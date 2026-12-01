@@ -100,7 +100,8 @@ am/
 ├── CONTRIBUTING.md             # Contribution guidelines
 ├── LICENSE                     # MIT License
 ├── .gitignore                  # Git ignore rules
-├── homebrew-formula.rb         # Template for Homebrew tap
+├── Formula/am.rb               # Homebrew formula copy
+├── scripts/update-homebrew-formula.sh
 └── go.mod                      # Go dependencies
 ```
 
@@ -133,20 +134,21 @@ git push origin v1.0.0
 
 Then create a release on GitHub using the tag.
 
-### 4. Set Up Homebrew Tap (Optional)
+### 4. Update the Homebrew Tap
 
-1. Create a new repository: `navio/homebrew-tap`
-2. Get the SHA256 of your release:
-   ```bash
-   curl -L https://github.com/navio/am/archive/refs/tags/v1.0.0.tar.gz | shasum -a 256
-   ```
-3. Update `homebrew-formula.rb` with the actual SHA256
-4. Copy it to `homebrew-tap` repository as `Formula/am.rb`
-5. Users can install with:
-   ```bash
-   brew tap navio/tap
-   brew install am
-   ```
+After the release tag exists on GitHub, update the formula and its checksum:
+
+```bash
+./scripts/update-homebrew-formula.sh v1.2.2 \
+  Formula/am.rb \
+  ../homebrew-tap/Formula/am.rb
+```
+
+Commit and push the tap formula. Users can then install it with:
+
+```bash
+brew install navio/tap/am
+```
 
 ## Test Coverage
 

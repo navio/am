@@ -19,7 +19,7 @@ Thank you for your interest in contributing to Alias Manager! This document prov
 
 ### Prerequisites
 
-- Go 1.21 or later
+- Go 1.25.5 or later
 - Git
 
 ### Installing Dependencies
@@ -189,12 +189,12 @@ am/
 
 (For maintainers)
 
-1. Update version in `cmd/root.go`
-2. Update CHANGELOG.md
-3. Create a git tag: `git tag v1.x.x`
-4. Push tag: `git push origin v1.x.x`
-5. Create GitHub release
-6. Update Homebrew formula if needed
+1. Update the version in `cmd/root.go` and run `go test ./...`.
+2. Merge the release commit to `main`.
+3. Create and push a tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+4. Create the GitHub release.
+5. Run `./scripts/update-homebrew-formula.sh vX.Y.Z Formula/am.rb ../homebrew-tap/Formula/am.rb`.
+6. Test the formula, then commit and push the matching update in `navio/homebrew-tap`.
 
 ## Questions?
 

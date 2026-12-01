@@ -1,103 +1,38 @@
-# Fix for Homebrew Xcode 26.0 Installation Error
+# Homebrew Installation Troubleshooting
 
-## Problem
+## `Formula reports different checksum`
 
-Users installing `am` via Homebrew get this error:
+The formula's SHA-256 does not match the GitHub tag archive. Homebrew correctly
+refuses to install it.
 
-```
-Error: Your Command Line Tools are too outdated.
-Update them from Software Update in System Settings.
-...
-You should download the Command Line Tools for Xcode 26.0.
-```
-
-## Root Cause
-
-Homebrew's automated bottle (pre-compiled binary) building system created bottles with incorrect SDK version requirements that reference a non-existent Xcode 26.0. When users try to install, Homebrew attempts to use these bottles and fails with the SDK version error.
-
-## Solution
-
-Disable bottles and force building from source by omitting the bottle declaration from the formula. This is appropriate for `am` because:
-- It's a lightweight Go application that compiles quickly (< 10 seconds)
-- Go produces static binaries that work across macOS versions
-- Building from source avoids bottle SDK compatibility issues
-
-## Steps to Fix
-
-### 1. Update the formula in your homebrew-tap repository
-
-Clone or navigate to your tap repository:
-```bash
-cd ~/path/to/homebrew-tap
-```
-
-Edit `Formula/am.rb` and ensure there is NO bottle declaration. The formula should look like this:
-
-```ruby
-class Am < Formula
-  desc "Lightweight CLI tool for managing shell aliases"
-  homepage "https://github.com/navio/am"
-  url "https://github.com/navio/am/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "4ab5ad31b6e885dae8ea2af1e97e7f225fbb5a029f6875937d7437cd369a7781"
-  license "MIT"
-
-  depends_on "go" => :build
-
-  # ... rest of the formula
-end
-```
-
-Note: Remove any `bottle` lines if present.
-
-### 2. Commit and push the fix
+Maintainers must wait until the release tag exists, then regenerate the checksum
+and update both formula copies:
 
 ```bash
-git add Formula/am.rb
-git commit -m "Fix Xcode 26.0 error by disabling bottles"
-git push origin main
+./scripts/update-homebrew-formula.sh vX.Y.Z \
+  Formula/am.rb \
+  ../homebrew-tap/Formula/am.rb
 ```
 
-### 3. Users need to update and reinstall
-
-After pushing the fix, users experiencing the issue should run:
+Users should update the tap after the corrected formula is pushed:
 
 ```bash
-# Update Homebrew to get the latest formula
 brew update
-
-# Uninstall the problematic version
-brew uninstall am
-
-# Clean up any cached bottles
-brew cleanup am
-
-# Reinstall (will now build from source)
-brew install navio/tap/am
+brew reinstall navio/tap/am
 ```
 
-## Prevention for Future Releases
+## The installed version is behind the repository
 
-Always omit the bottle declaration from the formula for future version updates to prevent this issue from recurring. The formula should not contain any `bottle` lines.
+Homebrew installs the version named by the tap formula, not the most recent
+commit on `main`. Create and publish a release tag first, then update the
+formula with the script above.
 
-## Technical Details
+## Build failures while fetching Go modules
 
-- **Bottle**: Pre-compiled binary packages that Homebrew creates for faster installation
-- **Omitting bottle declaration**: When no bottle block is present, Homebrew builds from source instead of using pre-compiled bottles
-- **Why it happened**: Homebrew's bottle building infrastructure may have used an incorrect or future SDK version (26.0) that doesn't exist
-- **Why disable bottles**: Go applications build quickly and produce static binaries, making source builds practical
-
-## Testing
-
-After applying the fix, test that installation works:
+The formula deliberately downloads Go modules in Homebrew's network-enabled
+`fetch` phase and disables network access for `install`. If this fails, verify
+that the release archive contains both `go.mod` and `go.sum`, then retry with:
 
 ```bash
-# In a clean environment
-brew tap navio/tap
-brew install am --verbose  # Verbose shows build from source
-
-# Verify it works
-am --version
-am --help
+brew fetch --force --build-from-source navio/tap/am
 ```
-
-You should see compilation output instead of bottle download messages.
